@@ -1,0 +1,73 @@
+<div class="dashboard-container">
+
+    <div class="dashboard-header">
+        <h2>Painel do Jogador 📊</h2>
+        <p class="subtitulo">Saudações, <strong>{{ authService.nomeUsuario() }}</strong>. Confira suas táticas e
+            conquistas.</p>
+    </div>
+
+    <div class="grid-cards">
+
+        <div class="card-metric">
+            <div class="card-icon">👑</div>
+            <div class="card-info">
+                <span>Seu Rating (Fidelidade)</span>
+                <strong>{{ rating() }} XP</strong>
+                <small class="badge-patente">{{ tituloEnxadrista() }}</small>
+            </div>
+        </div>
+
+        <div class="card-metric">
+            <div class="card-icon">🍔</div>
+            <div class="card-info">
+                <span>Peça Mais Jogada</span>
+                <strong>{{ hamburguerFavorito() }}</strong>
+                <small>O mais aclamado do seu tabuleiro</small>
+            </div>
+        </div>
+
+        <div class="card-metric">
+            <div class="card-icon">🏁</div>
+            <div class="card-info">
+                <span>Partidas Concluídas</span>
+                <strong>{{ totalPedidos() }}</strong>
+                <small>Hambúrgueres saboreados</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="grid-graficos">
+
+        <div class="card-grafico">
+            <h3>Frequência de Jogadas (Pedidos/Mês)</h3>
+            <div class="grafico-barras">
+                @for (item of historicoMeses(); track item.mes) {
+                <div class="coluna-grafico">
+                    <div class="barra" [style.height.%]="item.qtd * 10" [attr.data-qtd]="item.qtd"></div>
+                    <span class="label-mes">{{ item.mes }}</span>
+                </div>
+                }
+            </div>
+        </div>
+
+        <div class="card-grafico">
+            <h3>Estratégia de Sabor (Preferências)</h3>
+            <div class="grafico-linhas">
+                @for (pref of preferencias(); track pref.categoria) {
+                <div class="linha-progresso">
+                    <div class="info-linha">
+                        <span>{{ pref.categoria }}</span>
+                        <strong>{{ pref.quantidade }}x</strong>
+                    </div>
+                    <div class="barra-fundo">
+                        <div class="barra-preenchida" [style.width.%]="pref.porcentagem"></div>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,37 @@
+<div class="historico-container">
+  <h2>Seu Histórico de Jogadas ♟️</h2>
+  <p class="subtitulo">Reveja suas estratégias e saboreie suas vitórias passadas.</p>
+
+  @if (pedidos().length === 0) {
+  <div class="historico-vazio">
+    <p>Você ainda não fez nenhum pedido.</p>
+    <button routerLink="/menu" fragment="hamburgueres" class="btn-ir-menu">Iniciar Primeira Jogada</button>
+  </div>
+  } @else {
+  <div class="lista-pedidos">
+    @for (pedido of pedidos(); track pedido.id) {
+    <div class="card-pedido">
+      <div class="pedido-header">
+        <span class="id-pedido">Pedido: <strong>#{{ pedido.id }}</strong></span>
+        <span class="data-pedido">{{ pedido.data }}</span>
+      </div>
+
+      <div class="pedido-corpo">
+        <ul>
+          @for (item of pedido.itens; track item.id) {
+          <li>{{ item.quantidade }}x {{ item.nome }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="pedido-footer">
+        <span class="total-pedido">Total: <strong>R$ {{ pedido.total.toFixed(2) }}</strong></span>
+        <button class="btn-repetir" (click)="pedirNovamente(pedido)">
+          🔄 Repetir Jogada (Pedir Novamente)
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+  }
+</div>

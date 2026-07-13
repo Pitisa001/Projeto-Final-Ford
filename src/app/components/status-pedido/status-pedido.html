@@ -1,0 +1,35 @@
+<div class="status-container">
+  <h2>Status da Jogada ♟️</h2>
+  <p class="subtitulo">Acompanhe a movimentação das suas peças até a sua mesa.</p>
+
+  <div class="grid-fases">
+    <div class="fase-card" [class.ativa]="faseAtual() >= 1">
+      <div class="icone">🍳</div>
+      <h3>Peão na Cozinha</h3>
+      <p>O tabuleiro está aquecendo. Seu burger está na grelha.</p>
+    </div>
+
+    <div class="fase-card" [class.ativa]="faseAtual() >= 2">
+      <div class="icone">🐎</div>
+      <h3>Cavalo na Rua</h3>
+      <p>O entregador saltou os obstáculos e está a caminho.</p>
+    </div>
+
+    <div class="fase-card" [class.ativa]="faseAtual() === 3">
+      <div class="icone">👑</div>
+      <h3>Xeque-Mate!</h3>
+      <p>Pedido entregue. Excelente jogada, mestre!</p>
+    </div>
+  </div>
+
+  <div class="trilha-container">
+    <div class="trilha-preenchimento" [style.width]="faseAtual() === 1 ? '33%' : (faseAtual() === 2 ? '66%' : '100%')">
+    </div>
+  </div>
+
+  @if (faseAtual() === 3) {
+  <div class="acao-final">
+    <button routerLink="/historico" class="btn-dourado">Ver meu Histórico</button>
+  </div>
+  }
+</div>

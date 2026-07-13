@@ -1,0 +1,20 @@
+<section class="hero-tabuleiro-carrossel">
+
+  <div class="carrossel-fundo">
+    @for (slide of slides(); track slide.id; let i = $index) {
+    <img [src]="slide.url" [alt]="slide.alt" class="slide-imagem" [class.ativo]="i === indiceAtual()" />
+    }
+    <div class="overlay"></div>
+  </div>
+
+  <div class="hero-conteudo">
+    <h2>Dê o Xeque-Mate na sua Fome</h2>
+    <p>Hambúrgueres artesanais montados com pura estratégia e sabor. <br>Qual será o seu próximo movimento?.</p>
+
+    <div class="hero-acoes">
+      <button class="btn-jogada-primaria" routerLink="/menu" fragment="hamburgueres">
+        Fazer Minha Jogada
+      </button>
+    </div>
+  </div>
+</section>

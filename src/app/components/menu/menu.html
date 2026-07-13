@@ -1,0 +1,41 @@
+<app-hero></app-hero>
+<section class="menu-secao" id="hamburgueres">
+  <div class="menu-header">
+    <h2>Nosso Tabuleiro de Sabores</h2>
+    <p>Escolha sua estratégia e monte seu ataque contra a fome.</p>
+  </div>
+
+  <div class="categorias-filtros">
+    <button [class.ativo]="categoriaAtiva() === 'todos'" (click)="mudarCategoria('todos')">Todo o Tabuleiro</button>
+    <button [class.ativo]="categoriaAtiva() === 'burgers'" (click)="mudarCategoria('burgers')">As Peças
+      (Burgers)</button>
+    <button [class.ativo]="categoriaAtiva() === 'acompanhamentos'" (click)="mudarCategoria('acompanhamentos')">Defesas
+      (Porções)</button>
+    <button [class.ativo]="categoriaAtiva() === 'bebidas'" (click)="mudarCategoria('bebidas')">Estratégias
+      Líquidas</button>
+  </div>
+  <div class="cardapio-grid">
+    @for (item of itensFiltrados(); track item.id; let i = $index) {
+
+    <div class="card-item" [class.casa-escura]="i % 2 === 0" [class.casa-clara]="i % 2 !== 0">
+
+      <div class="card-imagem">
+        <img [src]="item.imagem" [alt]="item.nome">
+      </div>
+
+      <div class="card-info">
+        <h3>{{ item.nome }}</h3>
+        <p>{{ item.descricao }}</p>
+        <div class="card-footer">
+          <span class="preco">R$ {{ item.preco.toFixed(2) }}</span>
+          <button class="btn-adicionar" (click)="adicionarAoCarrinho(item)">
+            Adicionar Jogada
+          </button>
+        </div>
+      </div>
+
+    </div>
+    } @empty {
+    <p class="aviso-vazio">Nenhuma peça encontrada nesta fileira...</p>
+    }
+  </div>

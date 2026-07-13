@@ -1,0 +1,143 @@
+.menu-secao {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.menu-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.menu-header h2 {
+  font-family: 'serif';
+  font-size: 2.5rem;
+  color: #1a1a1a;
+  text-transform: uppercase;
+}
+
+.menu-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+
+.categorias-filtros {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.categorias-filtros button {
+  background-color: #f5f5f5;
+  color: #333;
+  border: 2px solid #1a1a1a;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  transition: 0.3s;
+}
+
+.categorias-filtros button:hover, .categorias-filtros button.ativo {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+
+.cardapio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+
+.card-item {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  border: 1px solid #ddd;
+}
+
+.card-item:hover {
+  transform: translateY(-5px);
+}
+
+.card-imagem img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.card-info h3 {
+  font-family: 'serif';
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.card-info p {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.preco {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.btn-adicionar {
+  background-color: #d4af37; 
+  color: #1a1a1a;
+  border: none;
+  padding: 8px 15px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+
+.casa-escura {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border-color: #333;
+}
+.casa-escura p { color: #ccc; }
+.casa-escura .btn-adicionar { background-color: #ffffff; color: #1a1a1a; }
+.casa-escura .btn-adicionar:hover { background-color: #d4af37; color: #fff; }
+
+.casa-clara {
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+.casa-clara p { color: #555; }
+.casa-clara .btn-adicionar:hover { background-color: #1a1a1a; color: #fff; }
+
+.aviso-vazio {
+  text-align: center;
+  grid-column: 1 / -1;
+  color: #999;
+  font-style: italic;
+}

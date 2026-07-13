@@ -1,0 +1,49 @@
+<header class="header-tabuleiro">
+  <div class="container">
+
+    <div class="logo" routerLink="/">
+      <span class="coroa">👑</span>
+      <h1>{{ nomeLoja }}</h1>
+    </div>
+
+    <nav class="nav-principal">
+      <ul>
+        <li><a routerLink="/menu" fragment="hamburgueres" routerLinkActive="active">O Cardápio</a></li>
+        
+        @if (authService.estaLogado()) {
+          <li><a routerLink="/historico" routerLinkActive="active">Minhas Jogadas (Histórico)</a></li>
+        }
+      </ul>
+    </nav>
+
+    <div class="area-auth">
+  @if (authService.estaLogado()) {
+    <span class="saudacao">Olá, <strong>{{ authService.nomeUsuario() }}</strong></span>
+    
+    <div class="container-dropdown">
+      <button class="btn-hamburguer" (click)="alternarMenu()">☰</button>
+      
+      @if (menuAberto) {
+        <div class="menu-flutuante">
+          <a routerLink="/dashboard" (click)="alternarMenu()">📊 Painel do Jogador</a>
+          <hr class="linha-divisoria">
+          <button class="btn-sair-dropdown" (click)="sairDoJogo()">Sair da Partida</button>
+        </div>
+      }
+    </div>
+
+  } @else {
+    <a routerLink="/login" class="btn-entrar-header">Entrar</a>
+  }
+</div>
+
+        <div class="divisor"></div>
+
+        <button class="btn-carrinho" routerLink="/carrinho">
+          <span class="icone-sacola">🛍️</span>
+          @if (quantidadeNoCarrinho() > 0) {
+            <span class="badge">{{ quantidadeNoCarrinho() }}</span>
+          }
+        </button>
+      </div>
+</header>

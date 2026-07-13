@@ -1,0 +1,13 @@
+@if (alertService.isOpen()) {
+  <div class="modal-overlay" (click)="alertService.close()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-icon">{{ alertService.config().icon }}</div>
+      <h2 class="modal-title">{{ alertService.config().title }}</h2>
+      <p class="modal-message">{{ alertService.config().message }}</p>
+
+      <button class="modal-btn" (click)="alertService.close()">
+        {{ alertService.config().buttonText }}
+      </button>
+    </div>
+  </div>
+}

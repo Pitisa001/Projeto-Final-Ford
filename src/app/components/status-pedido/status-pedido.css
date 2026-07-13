@@ -1,0 +1,67 @@
+.status-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.subtitulo {
+  color: var(--texto-secundario);
+  margin-bottom: 40px;
+}
+
+.grid-fases {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.fase-card {
+  flex: 1;
+  background-color: var(--bg-card);
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  padding: 20px;
+  opacity: 0.4; 
+  transition: all 0.5s ease;
+}
+
+
+.fase-card.ativa {
+  opacity: 1;
+  border-color: #d4af37;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+.icone {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+
+.trilha-container {
+  width: 100%;
+  height: 10px;
+  background-color: var(--borda);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.trilha-preenchimento {
+  height: 100%;
+  background-color: #d4af37;
+  transition: width 1s ease-in-out;
+}
+
+.btn-dourado {
+  background-color: #d4af37;
+  color: #1a1a1a;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
